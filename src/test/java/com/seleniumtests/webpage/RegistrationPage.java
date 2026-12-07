@@ -13,10 +13,13 @@
 
 package com.seleniumtests.webpage;
 
+import org.openqa.selenium.JavascriptExecutor;
+
 import static com.seleniumtests.core.Locator.locateByCSSSelector;
 import static com.seleniumtests.core.Locator.locateByName;
 
 import com.seleniumtests.core.SeleniumTestsContextManager;
+import com.seleniumtests.driver.WebUIDriver;
 import com.seleniumtests.dataobject.User;
 import com.seleniumtests.webelements.ButtonElement;
 import com.seleniumtests.webelements.PageObject;
@@ -80,9 +83,16 @@ public class RegistrationPage extends PageObject {
     }
 
     public LoginPage clickSubmitButton() throws Exception {
+        removeCookieNotice();
         submitButton.click();
 
         return new LoginPage();
+    }
+
+    // The live page can show a cookie notice over the Submit button. Remove it without accepting it.
+    private void removeCookieNotice() {
+        ((JavascriptExecutor) WebUIDriver.getWebDriver()).executeScript(
+            "var notice = document.getElementById('cookieChoiceInfo'); if (notice) { notice.remove(); }");
     }
 
     public LoginPage submitValidRegistrationData(final User user) throws Exception {

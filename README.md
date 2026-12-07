@@ -4,7 +4,7 @@ SeleniumTestsFramework (STF) is a test automation library built on [WebDriver](h
 
 ![STF test report](STFTestReport.png)
 
-**Tested versions (7.0.0):** Selenium 4.16.1, TestNG 7.12.0, Appium java-client 9.0.0, Java 25.0.4.1 (bytecode targets Java 11), Maven 3.9.16, Chrome 158.0.8127.108 on macOS (Apple silicon). Firefox, Safari, Internet Explorer, Appium, Selenium Grid and Sauce Labs sessions were **not** tested for this release.
+**Tested versions (7.0.0):** Selenium 4.16.1, TestNG 7.12.0, Appium java-client 9.0.0, Java 25.0.4.1 (bytecode targets Java 11), Maven 3.9.16, Chrome 158.0.8127.108 on macOS (Apple silicon). Only Chrome was tested: `RegistrationTest.registerWithValidUserData` (two data rows) passed with `mvn clean verify` in a visible window, and headless with `mvn clean test -DsuiteXmlFile=...`. Firefox, Safari, Internet Explorer, Appium (including `android-testng.xml`), Selenium Grid and Sauce Labs sessions were **not** tested for this release.
 
 ## Requirements
 
@@ -43,7 +43,19 @@ Signing and publishing are in the `release` profile (`-Prelease`), so a normal b
 
 ## Run tests
 
-The checked-in `testng.xml` runs an Android mobile-site test, so a plain `mvn test` or `mvn verify` needs an Appium server and a device. To run something else, save a suite file such as `chrome-suite.xml`:
+With Chrome installed, this builds the library and runs the sample test (`RegistrationTest.registerWithValidUserData`, from `testng.xml`) in a local Chrome window against a live page on seleniumtests.com. No device is needed:
+
+```bash
+mvn clean verify
+```
+
+The Android mobile-site suite is in `android-testng.xml`. It needs a running Appium server and a device or emulator, so set `appiumServerURL` and `deviceName` in that file to match yours, then run:
+
+```bash
+mvn clean verify -DsuiteXmlFile=android-testng.xml
+```
+
+`-DsuiteXmlFile` selects any other suite file too. For example, save this as `chrome-suite.xml`:
 
 ```xml
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
@@ -71,7 +83,7 @@ mvn clean test -DsuiteXmlFile=chrome-suite.xml
 
 The report is written to `target/surefire-reports/SeleniumTestReport.html`.
 
-The framework has no headless switch. The 7.0.0 sample run was headless: the suite had an extra `<parameter name="chromeBinaryPath" value="/path/to/headless-chrome.sh"/>`, pointing at this executable script (macOS path):
+The framework has no headless switch. For the headless 7.0.0 sample run, the suite had an extra `<parameter name="chromeBinaryPath" value="/path/to/headless-chrome.sh"/>`, pointing at this executable script (macOS path):
 
 ```bash
 #!/bin/sh

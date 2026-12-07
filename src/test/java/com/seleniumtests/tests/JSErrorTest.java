@@ -21,7 +21,9 @@ import com.seleniumtests.webpage.JSErrorPage;
 
 public class JSErrorTest extends SeleniumTestPlan {
 
-    @Test(groups = {"jsErrorTest"},
+    // Disabled: the demo page with JavaScript errors, http://webdriverjsdemo.github.io/error/,
+    // returns 404 and no live equivalent was found. Re-enable once appURL points to such a page.
+    @Test(enabled = false, groups = {"jsErrorTest"},
             description = "jsErrorTest")
     public void jsErrorTest() throws Exception {
 
