@@ -48,7 +48,7 @@
 	<properties>
 		<maven.compiler.release>11</maven.compiler.release>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<selenium.version>4.16.1</selenium.version>
+		<selenium.version>4.54.0</selenium.version>
 		<!-- override with -DsuiteXmlFile=path/to/suite.xml -->
 		<suiteXmlFile>testng.xml</suiteXmlFile>
 	</properties>
@@ -110,7 +110,7 @@
 		<dependency>
 			<groupId>io.appium</groupId>
 			<artifactId>java-client</artifactId>
-			<version>9.0.0</version>
+			<version>11.1.0</version>
 		</dependency>
 		<dependency>
 			<groupId>org.seleniumhq.selenium</groupId>

@@ -31,9 +31,6 @@ public class FirefoxCapabilitiesFactory implements ICapabilitiesFactory {
     private static Object lockProfile = new Object();
 
     protected void configProfile(final FirefoxProfile profile, final DriverConfig webDriverConfig) {
-        profile.setAcceptUntrustedCertificates(webDriverConfig.isSetAcceptUntrustedCertificates());
-        profile.setAssumeUntrustedCertificateIssuer(webDriverConfig.isSetAssumeUntrustedCertificateIssuer());
-
         if (webDriverConfig.getFirefoxBinPath() != null) {
             System.setProperty("webdriver.firefox.bin", webDriverConfig.getFirefoxBinPath());
         }

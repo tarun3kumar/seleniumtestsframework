@@ -20,7 +20,7 @@ import org.openqa.selenium.Platform;
 import org.openqa.selenium.Proxy;
 import org.openqa.selenium.Proxy.ProxyType;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.events.WebDriverEventListener;
+import org.openqa.selenium.support.events.WebDriverListener;
 
 public class DriverConfig {
 
@@ -50,7 +50,7 @@ public class DriverConfig {
     private String userAgentOverride;
     private String ntlmAuthTrustedUris;
     private String browserDownloadDir;
-    private ArrayList<WebDriverEventListener> webDriverListeners;
+    private ArrayList<WebDriverListener> webDriverListeners;
     private boolean useFirefoxDefaultProfile = true;
     private int browserWindowWidth = -1;
     private int browserWindowHeight = -1;
@@ -84,23 +84,23 @@ public class DriverConfig {
     private String version;
     private String sauceLabsURL;
 
-    public ArrayList<WebDriverEventListener> getWebDriverListeners() {
+    public ArrayList<WebDriverListener> getWebDriverListeners() {
         return webDriverListeners;
     }
 
-    public void setWebDriverListeners(final ArrayList<WebDriverEventListener> webDriverListeners) {
+    public void setWebDriverListeners(final ArrayList<WebDriverListener> webDriverListeners) {
         this.webDriverListeners = webDriverListeners;
     }
 
     public void setWebDriverListeners(final String listeners) {
-        ArrayList<WebDriverEventListener> listenerList = new ArrayList<WebDriverEventListener>();
+        ArrayList<WebDriverListener> listenerList = new ArrayList<WebDriverListener>();
         String[] list = listeners.split(",");
         for (String aList : list) {
 
-            WebDriverEventListener listener = null;
+            WebDriverListener listener = null;
             try {
                 if (!aList.equals("")) {
-                    listener = (WebDriverEventListener) (Class.forName(aList)).newInstance();
+                    listener = (WebDriverListener) (Class.forName(aList)).newInstance();
                     listenerList.add(listener);
                 }
             } catch (InstantiationException e) {

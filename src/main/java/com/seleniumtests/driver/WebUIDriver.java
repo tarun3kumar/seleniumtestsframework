@@ -21,8 +21,6 @@ import org.openqa.selenium.Platform;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.remote.RemoteWebDriver;
-import org.openqa.selenium.support.events.EventFiringWebDriver;
-import org.openqa.selenium.support.events.WebDriverEventListener;
 
 import com.seleniumtests.browserfactory.AndroidDriverFactory;
 import com.seleniumtests.browserfactory.ChromeDriverFactory;
@@ -33,7 +31,6 @@ import com.seleniumtests.browserfactory.IWebDriverFactory;
 import com.seleniumtests.browserfactory.RemoteDriverFactory;
 import com.seleniumtests.browserfactory.SafariDriverFactory;
 import com.seleniumtests.browserfactory.SauceLabsDriverFactory;
-import com.seleniumtests.core.CustomEventListener;
 import com.seleniumtests.core.SeleniumTestsContext;
 import com.seleniumtests.core.SeleniumTestsContextManager;
 
@@ -84,7 +81,7 @@ public class WebUIDriver {
      * @return webDriver
      */
     public static WebDriver getNativeWebDriver() {
-        return ((CustomEventFiringWebDriver) getWebDriver(false)).getWebDriver();
+        return getWebDriver(false);
     }
 
     /**
@@ -185,17 +182,8 @@ public class WebUIDriver {
 
         synchronized (this.getClass()) {
             driver = webDriverBuilder.createWebDriver();
-            if(config.isEventFiringWebDriver()) {
-                CustomEventListener eventListener = new CustomEventListener();
-                EventFiringWebDriver eventFiringWebDriver = new EventFiringWebDriver(driver);
-                eventFiringWebDriver.register(eventListener);
-                WebUIDriver.setWebDriver(eventFiringWebDriver);
-                driverSession.set(eventFiringWebDriver);
-                driver = handleListeners(eventFiringWebDriver);
-            } else {
-                driverSession.set(driver);
-                driver = handleListeners(driver);
-            }
+            driverSession.set(driver);
+            driver = handleListeners(driver);
         }
 
         String browserVersion = ((RemoteWebDriver)(getWebDriverBuilder().getWebDriver())).getCapabilities().getBrowserVersion();
@@ -204,13 +192,7 @@ public class WebUIDriver {
     }
 
     protected WebDriver handleListeners(WebDriver driver) {
-        ArrayList<WebDriverEventListener> listeners = config.getWebDriverListeners();
-        if (listeners != null && listeners.size() > 0) {
-            for (int i = 0; i < config.getWebDriverListeners().size(); i++) {
-                driver = new CustomEventFiringWebDriver(driver).register(listeners.get(i));
-            }
-        }
-
+        // listeners are not attached yet; see the EventFiringDecorator migration
         return driver;
     }
 
