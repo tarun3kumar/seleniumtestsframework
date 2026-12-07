@@ -133,7 +133,6 @@ public class DefaultTestNGContext implements ITestContext {
         return null;
     }
 
-    @Override
     public Injector getInjector(final IClass iClass) {
         return null;
     }

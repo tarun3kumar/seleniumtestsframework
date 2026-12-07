@@ -20,6 +20,7 @@ import java.util.List;
 
 import org.apache.log4j.Logger;
 import org.testng.ITestContext;
+import org.testng.Reporter;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeMethod;
@@ -37,11 +38,20 @@ public abstract class SeleniumTestPlan {
     private Date start;
 
     /**
-     * @param   testContext
+     * TestNG 7 no longer injects ITestContext into @BeforeSuite methods, so look it up here.
      *
      * @throws  IOException
      */
     @BeforeSuite(alwaysRun = true)
+    public void beforeSuiteSetUp() throws IOException {
+        beforeTestSuite(Reporter.getCurrentTestResult().getTestContext());
+    }
+
+    /**
+     * @param   testContext
+     *
+     * @throws  IOException
+     */
     public void beforeTestSuite(final ITestContext testContext) throws IOException {
         System.out.println("####################################################");
         System.out.println("####################################################");

@@ -125,7 +125,7 @@ public class SeleniumTestsContextManager {
     public static void initTestLevelContext(final ITestContext testNGCtx, final XmlTest xmlTest) {
         SeleniumTestsContext seleniumTestsCtx = new SeleniumTestsContext(testNGCtx);
         if (xmlTest != null) {
-            Map<String, String> testParameters = xmlTest.getTestParameters();
+            Map<String, String> testParameters = xmlTest.getLocalParameters();
 
             // parse the test level parameters
             for (Entry<String, String> entry : testParameters.entrySet()) {
@@ -155,7 +155,7 @@ public class SeleniumTestsContextManager {
         loadCustomizedContextAttribute(testNGCtx, seleniumTestsCtx);
 
         if (xmlTest != null) {
-            Map<String, String> testParameters = xmlTest.getTestParameters();
+            Map<String, String> testParameters = xmlTest.getLocalParameters();
 
             // parse the test level parameters
             for (Entry<String, String> entry : testParameters.entrySet()) {

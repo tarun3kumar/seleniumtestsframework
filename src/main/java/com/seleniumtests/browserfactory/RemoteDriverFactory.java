@@ -16,7 +16,7 @@ package com.seleniumtests.browserfactory;
 import java.lang.reflect.InvocationTargetException;
 import java.net.MalformedURLException;
 import java.net.URL;
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 import org.apache.http.HttpHost;
 import org.apache.http.impl.client.DefaultHttpClient;
@@ -131,7 +131,7 @@ public class RemoteDriverFactory extends AbstractWebDriverFactory implements IWe
                 String proxyId = (String) object.get("proxyId");
                 String node = (proxyId.split("//")[1].split(":")[0]);
                 String browserName = ((RemoteWebDriver) driver).getCapabilities().getBrowserName();
-                String version = ((RemoteWebDriver) driver).getCapabilities().getVersion();
+                String version = ((RemoteWebDriver) driver).getCapabilities().getBrowserVersion();
                 System.out.println("WebDriver is running on node " + node + ", " + browserName + version + ", session "
                         + ((RemoteWebDriver) driver).getSessionId());
                 TestLogging.log("WebDriver is running on node " + node + ", " + browserName + version + ", session "
@@ -147,7 +147,7 @@ public class RemoteDriverFactory extends AbstractWebDriverFactory implements IWe
 
             case Chrome :
                 try {
-                    driver.manage().timeouts().pageLoadTimeout(timeout, TimeUnit.SECONDS);
+                    driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(timeout));
                 } catch (UnsupportedCommandException e) {
                     e.printStackTrace();
                 }
@@ -156,7 +156,7 @@ public class RemoteDriverFactory extends AbstractWebDriverFactory implements IWe
 
             case FireFox :
             case InternetExplore :
-                driver.manage().timeouts().pageLoadTimeout(timeout, TimeUnit.SECONDS);
+                driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(timeout));
                 break;
 
             default :

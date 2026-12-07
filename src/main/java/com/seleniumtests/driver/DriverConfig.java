@@ -217,7 +217,6 @@ public class DriverConfig {
             proxy = new Proxy();
             proxy.setProxyType(ProxyType.MANUAL);
             proxy.setHttpProxy(proxyHost);
-            proxy.setFtpProxy(proxyHost);
             proxy.setSslProxy(proxyHost);
         }
 

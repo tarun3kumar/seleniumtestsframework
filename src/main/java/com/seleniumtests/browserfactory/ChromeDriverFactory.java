@@ -14,7 +14,7 @@
 package com.seleniumtests.browserfactory;
 
 import java.io.IOException;
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 import org.openqa.selenium.UnsupportedCommandException;
 import org.openqa.selenium.WebDriver;
@@ -30,8 +30,12 @@ public class ChromeDriverFactory extends AbstractWebDriverFactory implements IWe
     }
 
     protected WebDriver createNativeDriver() {
-        WebDriverManager.chromedriver().setup();
-        return new ChromeDriver(new ChromeCapabilitiesFactory().createCapabilities(webDriverConfig));
+        // an explicit -Dwebdriver.chrome.driver wins over automatic resolution
+        if (System.getProperty("webdriver.chrome.driver") == null) {
+            WebDriverManager.chromedriver().setup();
+        }
+
+        return new ChromeDriver(new ChromeCapabilitiesFactory().createOptions(webDriverConfig));
     }
 
     @Override
@@ -51,7 +55,7 @@ public class ChromeDriverFactory extends AbstractWebDriverFactory implements IWe
 
     protected void setPageLoadTimeout(final long timeout) {
         try {
-            driver.manage().timeouts().pageLoadTimeout(timeout, TimeUnit.SECONDS);
+            driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(timeout));
         } catch (UnsupportedCommandException e) { }
     }
 

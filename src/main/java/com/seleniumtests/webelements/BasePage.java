@@ -16,6 +16,8 @@ package com.seleniumtests.webelements;
 import java.util.Set;
 import java.util.stream.Stream;
 
+import java.time.Duration;
+
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.InvalidSelectorException;
@@ -446,7 +448,7 @@ public abstract class BasePage {
             "wait for " + element.toString() + " to be checked.", false
         );
 
-        final WebDriverWait wait = new WebDriverWait(WebUIDriver.getWebDriver(), EXPLICT_WAIT_TIMEOUT);
+        final WebDriverWait wait = new WebDriverWait(WebUIDriver.getWebDriver(), Duration.ofSeconds(EXPLICT_WAIT_TIMEOUT));
         wait.until(ExpectedConditions.elementToBeSelected(element.getBy()));
     }
 
@@ -456,7 +458,7 @@ public abstract class BasePage {
             "wait for " + element.toString() + " to be editable.", false
         );
 
-        final WebDriverWait wait = new WebDriverWait(WebUIDriver.getWebDriver(), EXPLICT_WAIT_TIMEOUT);
+        final WebDriverWait wait = new WebDriverWait(WebUIDriver.getWebDriver(), Duration.ofSeconds(EXPLICT_WAIT_TIMEOUT));
         wait.until(ExpectedConditions.elementToBeClickable(element.getBy()));
     }
 
@@ -465,7 +467,7 @@ public abstract class BasePage {
             "wait for " + by.toString() + " to be present.", false
         );
 
-        final WebDriverWait wait = new WebDriverWait(WebUIDriver.getWebDriver(), EXPLICT_WAIT_TIMEOUT);
+        final WebDriverWait wait = new WebDriverWait(WebUIDriver.getWebDriver(), Duration.ofSeconds(EXPLICT_WAIT_TIMEOUT));
         wait.until(ExpectedConditions.presenceOfElementLocated(by));
     }
 
@@ -474,7 +476,7 @@ public abstract class BasePage {
             "wait for " + by.toString() + " to be present.", false
         );
 
-        final WebDriverWait wait = new WebDriverWait(WebUIDriver.getWebDriver(), timeout);
+        final WebDriverWait wait = new WebDriverWait(WebUIDriver.getWebDriver(), Duration.ofSeconds(timeout));
         wait.until(ExpectedConditions.presenceOfElementLocated(by));
     }
 
@@ -484,7 +486,7 @@ public abstract class BasePage {
             "wait for " + element.toString() + " to be present.", false
         );
 
-        final WebDriverWait wait = new WebDriverWait(WebUIDriver.getWebDriver(), EXPLICT_WAIT_TIMEOUT);
+        final WebDriverWait wait = new WebDriverWait(WebUIDriver.getWebDriver(), Duration.ofSeconds(EXPLICT_WAIT_TIMEOUT));
         wait.until(
             ExpectedConditions.presenceOfElementLocated(
                     element.getBy()
@@ -498,7 +500,7 @@ public abstract class BasePage {
             "wait for " + element.toString() + " to be visible.", false
         );
 
-        final WebDriverWait wait = new WebDriverWait(WebUIDriver.getWebDriver(), EXPLICT_WAIT_TIMEOUT);
+        final WebDriverWait wait = new WebDriverWait(WebUIDriver.getWebDriver(), Duration.ofSeconds(EXPLICT_WAIT_TIMEOUT));
         wait.until(
             ExpectedConditions.visibilityOfElementLocated(
                 element.getBy()
@@ -547,7 +549,7 @@ public abstract class BasePage {
             "wait for " + element.toString() + " to disappear.", false
         );
 
-        final WebDriverWait wait = new WebDriverWait(WebUIDriver.getWebDriver(), EXPLICT_WAIT_TIMEOUT);
+        final WebDriverWait wait = new WebDriverWait(WebUIDriver.getWebDriver(), Duration.ofSeconds(EXPLICT_WAIT_TIMEOUT));
         wait.until(
                 ExpectedConditions.invisibilityOfElementLocated(
                         element.getBy()
@@ -573,7 +575,7 @@ public abstract class BasePage {
             "wait for text \"" + text + "\" to be present.", false
         );
 
-        final WebDriverWait wait = new WebDriverWait(WebUIDriver.getWebDriver(), EXPLICT_WAIT_TIMEOUT);
+        final WebDriverWait wait = new WebDriverWait(WebUIDriver.getWebDriver(), Duration.ofSeconds(EXPLICT_WAIT_TIMEOUT));
         wait.until(
             ExpectedConditions.textToBePresentInElementLocated(
                 element.getBy(),

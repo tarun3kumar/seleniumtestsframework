@@ -15,57 +15,41 @@ package com.seleniumtests.browserfactory;
 
 import org.openqa.selenium.Proxy;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.remote.CapabilityType;
 import org.openqa.selenium.remote.DesiredCapabilities;
 
 import com.seleniumtests.driver.DriverConfig;
-import com.seleniumtests.driver.DriverMode;
 
 public class ChromeCapabilitiesFactory implements ICapabilitiesFactory {
 
     public DesiredCapabilities createCapabilities(final DriverConfig webDriverConfig) {
+        return new DesiredCapabilities(createOptions(webDriverConfig));
+    }
 
-        DesiredCapabilities capability = null;
-        capability = DesiredCapabilities.chrome();
-        capability.setBrowserName(DesiredCapabilities.chrome().getBrowserName());
-
+    public ChromeOptions createOptions(final DriverConfig webDriverConfig) {
         ChromeOptions options = new ChromeOptions();
         if (webDriverConfig.getUserAgentOverride() != null) {
             options.addArguments("--user-agent=" + webDriverConfig.getUserAgentOverride());
         }
 
-        capability.setCapability(ChromeOptions.CAPABILITY, options);
-
-        if (webDriverConfig.isEnableJavascript()) {
-            capability.setJavascriptEnabled(true);
-        } else {
-            capability.setJavascriptEnabled(false);
-        }
-
-        capability.setCapability(CapabilityType.TAKES_SCREENSHOT, true);
-        capability.setCapability(CapabilityType.ACCEPT_SSL_CERTS, true);
+        options.setAcceptInsecureCerts(true);
 
         if (webDriverConfig.getBrowserVersion() != null) {
-            capability.setVersion(webDriverConfig.getBrowserVersion());
+            options.setBrowserVersion(webDriverConfig.getBrowserVersion());
         }
 
         if (webDriverConfig.getWebPlatform() != null) {
-            capability.setPlatform(webDriverConfig.getWebPlatform());
+            options.setPlatformName(webDriverConfig.getWebPlatform().toString());
         }
 
         if (webDriverConfig.getProxyHost() != null) {
             Proxy proxy = webDriverConfig.getProxy();
-            capability.setCapability(CapabilityType.PROXY, proxy);
+            options.setProxy(proxy);
         }
 
         if (webDriverConfig.getChromeBinPath() != null) {
-            capability.setCapability("chrome.binary", webDriverConfig.getChromeBinPath());
+            options.setBinary(webDriverConfig.getChromeBinPath());
         }
 
-        // Set ChromeDriver for local mode
-        if (webDriverConfig.getMode() == DriverMode.LOCAL) {
-        }
-
-        return capability;
+        return options;
     }
 }

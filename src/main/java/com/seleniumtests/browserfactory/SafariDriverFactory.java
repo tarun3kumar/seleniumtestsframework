@@ -14,8 +14,8 @@
 package com.seleniumtests.browserfactory;
 
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.safari.SafariDriver;
+import org.openqa.selenium.safari.SafariOptions;
 
 import com.seleniumtests.core.TestLogging;
 import com.seleniumtests.driver.DriverConfig;
@@ -28,10 +28,10 @@ public class SafariDriverFactory extends AbstractWebDriverFactory implements IWe
 
     @Override
     public WebDriver createWebDriver() {
-        DesiredCapabilities cap = new SafariCapabilitiesFactory().createCapabilities(webDriverConfig);
+        SafariOptions options = new SafariCapabilitiesFactory().createOptions(webDriverConfig);
         System.out.println("Begin Safari");
         synchronized (this.getClass()) {
-            driver = new SafariDriver(cap);
+            driver = new SafariDriver(options);
         }
 
         System.out.println("safari started");

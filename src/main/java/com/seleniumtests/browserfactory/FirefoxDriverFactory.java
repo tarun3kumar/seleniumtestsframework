@@ -13,7 +13,7 @@
 
 package com.seleniumtests.browserfactory;
 
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebDriverException;
@@ -38,8 +38,12 @@ public class FirefoxDriverFactory extends AbstractWebDriverFactory implements IW
      * @return
      */
     protected WebDriver createNativeDriver() {
-        WebDriverManager.firefoxdriver().setup();
-        return new FirefoxDriver(new FirefoxCapabilitiesFactory().createCapabilities(webDriverConfig));
+        // an explicit -Dwebdriver.gecko.driver wins over automatic resolution
+        if (System.getProperty("webdriver.gecko.driver") == null) {
+            WebDriverManager.firefoxdriver().setup();
+        }
+
+        return new FirefoxDriver(new FirefoxCapabilitiesFactory().createOptions(webDriverConfig));
     }
 
     @Override
@@ -101,6 +105,6 @@ public class FirefoxDriverFactory extends AbstractWebDriverFactory implements IW
     }
 
     protected void setPageLoadTimeout(final long timeout) {
-        driver.manage().timeouts().pageLoadTimeout(timeout, TimeUnit.SECONDS);
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(timeout));
     }
 }

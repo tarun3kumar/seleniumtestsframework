@@ -13,7 +13,7 @@
 
 package com.seleniumtests.browserfactory;
 
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebDriverException;
@@ -69,10 +69,10 @@ public abstract class AbstractWebDriverFactory {
 
     public void setImplicitWaitTimeout(final double timeout) {
         if (timeout < 1) {
-            driver.manage().timeouts().implicitlyWait((long) (timeout * 1000), TimeUnit.MILLISECONDS);
+            driver.manage().timeouts().implicitlyWait(Duration.ofMillis((long) (timeout * 1000)));
         } else {
             try {
-                driver.manage().timeouts().implicitlyWait(new Double(timeout).intValue(), TimeUnit.SECONDS);
+                driver.manage().timeouts().implicitlyWait(Duration.ofSeconds((long) timeout));
             } catch (Exception ex) {
                 ex.printStackTrace();
             }

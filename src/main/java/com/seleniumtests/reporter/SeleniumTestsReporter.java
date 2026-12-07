@@ -1116,18 +1116,18 @@ public class SeleniumTestsReporter implements IReporter, ITestListener, IInvoked
     public void onTestFailedButWithinSuccessPercentage(final ITestResult arg0) { }
 
     public synchronized void onTestFailure(final ITestResult arg0) {
-        if (arg0.getMethod().getRetryAnalyzer() != null) {
-            final TestRetryAnalyzer testRetryAnalyzer = (TestRetryAnalyzer) arg0.getMethod().getRetryAnalyzer();
+        if (arg0.getMethod().getRetryAnalyzer(arg0) != null) {
+            final TestRetryAnalyzer testRetryAnalyzer = (TestRetryAnalyzer) arg0.getMethod().getRetryAnalyzer(arg0);
             if (1 <= testRetryAnalyzer.getCount()) {
 //            if (testRetryAnalyzer.getCount() <= testRetryAnalyzer.getMaxCount()) {
                 arg0.setStatus(ITestResult.SKIP);
                 Reporter.setCurrentTestResult(arg0);
                 /*final IResultMap skippedTestsResultMap = skippedTests.get(arg0.getTestContext().getName());
-                skippedTestsResultMap.addResult(arg0, arg0.getMethod());
+                skippedTestsResultMap.addResult(arg0);
                 skippedTests.put(arg0.getTestContext().getName(), skippedTestsResultMap);*/
             } else {
                 final IResultMap rMap = failedTests.get(arg0.getTestContext().getName());
-                rMap.addResult(arg0, arg0.getMethod());
+                rMap.addResult(arg0);
                 failedTests.put(arg0.getTestContext().getName(), rMap);
             }
 
@@ -1170,7 +1170,7 @@ public class SeleniumTestsReporter implements IReporter, ITestListener, IInvoked
 
             if (!isFailed) {
                 System.out.println("Removed failed cases:" + result.getMethod().getMethodName());
-                removeMap.addResult(result, result.getMethod());
+                removeMap.addResult(result);
             }
         }
 

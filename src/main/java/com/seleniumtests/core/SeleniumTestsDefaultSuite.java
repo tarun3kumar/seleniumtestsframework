@@ -19,12 +19,11 @@ import java.util.Map;
 import java.util.Set;
 
 import org.testng.IInvokedMethod;
-import org.testng.IObjectFactory;
-import org.testng.IObjectFactory2;
 import org.testng.ISuite;
 import org.testng.ISuiteResult;
 import org.testng.ITestNGListener;
 import org.testng.ITestNGMethod;
+import org.testng.ITestObjectFactory;
 import org.testng.SuiteRunState;
 import org.testng.internal.annotations.IAnnotationFinder;
 import org.testng.xml.XmlSuite;
@@ -62,11 +61,7 @@ public class SeleniumTestsDefaultSuite implements ISuite {
         return null;
     }
 
-    public IObjectFactory getObjectFactory() {
-        return null;
-    }
-
-    public IObjectFactory2 getObjectFactory2() {
+    public ITestObjectFactory getObjectFactory() {
         return null;
     }
 

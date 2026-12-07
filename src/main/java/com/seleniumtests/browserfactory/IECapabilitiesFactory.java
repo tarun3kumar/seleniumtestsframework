@@ -17,12 +17,10 @@ import java.io.File;
 import java.io.IOException;
 
 import org.openqa.selenium.Proxy;
-import org.openqa.selenium.ie.InternetExplorerDriver;
-import org.openqa.selenium.remote.CapabilityType;
+import org.openqa.selenium.ie.InternetExplorerOptions;
 import org.openqa.selenium.remote.DesiredCapabilities;
 
 import com.seleniumtests.driver.DriverConfig;
-import com.seleniumtests.driver.DriverMode;
 import com.seleniumtests.helper.FileUtility;
 import com.seleniumtests.resources.WebDriverExternalResources;
 
@@ -37,41 +35,28 @@ public class IECapabilitiesFactory implements ICapabilitiesFactory {
     }
 
     public DesiredCapabilities createCapabilities(final DriverConfig cfg) {
+        return new DesiredCapabilities(createOptions(cfg));
+    }
 
-        // Set IEDriver for Local Mode
-        if (cfg.getMode() == DriverMode.LOCAL) {
-            // Do nothing as WebDriverManager takes care of driver set up
-
-        }
-
-        DesiredCapabilities capability = DesiredCapabilities.internetExplorer();
-
-        capability.setBrowserName(DesiredCapabilities.internetExplorer().getBrowserName());
-
-        if (cfg.isEnableJavascript()) {
-            capability.setJavascriptEnabled(true);
-        } else {
-            capability.setJavascriptEnabled(false);
-        }
-
-        capability.setCapability(CapabilityType.TAKES_SCREENSHOT, true);
-        capability.setCapability(CapabilityType.ACCEPT_SSL_CERTS, true);
-        capability.setCapability("ignoreZoomSetting", true);
+    public InternetExplorerOptions createOptions(final DriverConfig cfg) {
+        InternetExplorerOptions options = new InternetExplorerOptions();
+        options.setAcceptInsecureCerts(true);
+        options.ignoreZoomSettings();
 
         if (cfg.getBrowserVersion() != null) {
-            capability.setVersion(cfg.getBrowserVersion());
+            options.setBrowserVersion(cfg.getBrowserVersion());
         }
 
         if (cfg.getWebPlatform() != null) {
-            capability.setPlatform(cfg.getWebPlatform());
+            options.setPlatformName(cfg.getWebPlatform().toString());
         }
 
         if (cfg.getProxyHost() != null) {
             Proxy proxy = cfg.getProxy();
-            capability.setCapability(CapabilityType.PROXY, proxy);
+            options.setProxy(proxy);
         }
 
-        capability.setCapability(InternetExplorerDriver.INTRODUCE_FLAKINESS_BY_IGNORING_SECURITY_DOMAINS, true);
-        return capability;
+        options.introduceFlakinessByIgnoringSecurityDomains();
+        return options;
     }
 }

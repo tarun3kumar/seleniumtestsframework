@@ -14,7 +14,7 @@
 package com.seleniumtests.browserfactory;
 
 import java.io.IOException;
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebDriverException;
@@ -57,13 +57,16 @@ public class IEDriverFactory extends AbstractWebDriverFactory implements IWebDri
         }
 
         DriverConfig cfg = this.getWebDriverConfig();
-        WebDriverManager.iedriver().setup();
-        driver = new InternetExplorerDriver(new IECapabilitiesFactory().createCapabilities(cfg));
+        if (System.getProperty("webdriver.ie.driver") == null) {
+            WebDriverManager.iedriver().setup();
+        }
+
+        driver = new InternetExplorerDriver(new IECapabilitiesFactory().createOptions(cfg));
 
         // Implicit Waits to handle dynamic element. The default value is 5 seconds.
         setImplicitWaitTimeout(cfg.getImplicitWaitTimeout());
         if (cfg.getPageLoadTimeout() >= 0) {
-            driver.manage().timeouts().pageLoadTimeout(cfg.getPageLoadTimeout(), TimeUnit.SECONDS);
+            driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(cfg.getPageLoadTimeout()));
         }
 
         this.setWebDriver(driver);

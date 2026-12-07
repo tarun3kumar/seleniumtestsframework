@@ -16,15 +16,13 @@ package com.seleniumtests.browserfactory;
 import java.io.File;
 import java.io.IOException;
 
-import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.firefox.FirefoxProfile;
-import org.openqa.selenium.remote.CapabilityType;
 import org.openqa.selenium.remote.DesiredCapabilities;
 
 import com.seleniumtests.core.TestLogging;
 import com.seleniumtests.customFFprofile.FireFoxProfileMarker;
 import com.seleniumtests.driver.DriverConfig;
-import com.seleniumtests.driver.DriverMode;
 import com.seleniumtests.helper.FileUtility;
 import com.seleniumtests.helper.OSUtility;
 
@@ -73,41 +71,35 @@ public class FirefoxCapabilitiesFactory implements ICapabilitiesFactory {
      * Create firefox capabilities.
      */
     public DesiredCapabilities createCapabilities(final DriverConfig webDriverConfig) {
-        DesiredCapabilities capability;
-        capability = new DesiredCapabilities();
-        capability.setBrowserName(DesiredCapabilities.firefox().getBrowserName());
+        return new DesiredCapabilities(createOptions(webDriverConfig));
+    }
+
+    public FirefoxOptions createOptions(final DriverConfig webDriverConfig) {
+        FirefoxOptions options = new FirefoxOptions();
 
         FirefoxProfile profile = getFirefoxProfile(webDriverConfig);
         configProfile(profile, webDriverConfig);
-        capability.setCapability(FirefoxDriver.PROFILE, profile);
+        options.setProfile(profile);
 
-        if (webDriverConfig.isEnableJavascript()) {
-            capability.setJavascriptEnabled(true);
-        } else {
-            capability.setJavascriptEnabled(false);
+        if (webDriverConfig.getFirefoxBinPath() != null) {
+            options.setBinary(webDriverConfig.getFirefoxBinPath());
         }
 
-        capability.setCapability(CapabilityType.TAKES_SCREENSHOT, true);
-        capability.setCapability(CapabilityType.ACCEPT_SSL_CERTS, true);
+        options.setAcceptInsecureCerts(true);
 
         if (webDriverConfig.getBrowserVersion() != null) {
-            capability.setVersion(webDriverConfig.getBrowserVersion());
+            options.setBrowserVersion(webDriverConfig.getBrowserVersion());
         }
 
         if (webDriverConfig.getWebPlatform() != null) {
-            capability.setPlatform(webDriverConfig.getWebPlatform());
+            options.setPlatformName(webDriverConfig.getWebPlatform().toString());
         }
 
         if (webDriverConfig.getProxyHost() != null) {
-            capability.setCapability(CapabilityType.PROXY, webDriverConfig.getProxy());
+            options.setProxy(webDriverConfig.getProxy());
         }
 
-        // Set FirefoxDriver for local mode
-        if (webDriverConfig.getMode() == DriverMode.LOCAL) {
-            // Do nothing as WebDriver manager takes care of setting driver
-        }
-
-        return capability;
+        return options;
     }
 
     protected FirefoxProfile createFirefoxProfile(final String path) {

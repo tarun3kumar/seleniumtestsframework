@@ -18,6 +18,7 @@ import java.util.Date;
 
 import org.apache.log4j.Logger;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.UnhandledAlertException;
 import org.openqa.selenium.UnsupportedCommandException;
@@ -27,7 +28,6 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.UnreachableBrowserException;
 import org.testng.Assert;
 
-import com.gargoylesoftware.htmlunit.ElementNotFoundException;
 import com.seleniumtests.core.CustomAssertion;
 import com.seleniumtests.core.SeleniumTestsContextManager;
 import com.seleniumtests.core.SeleniumTestsPageListener;
@@ -581,7 +581,7 @@ public class PageObject extends BasePage implements IPage {
 
         try {
             element = driver.findElement(by);
-        } catch (final ElementNotFoundException e) {
+        } catch (final NoSuchElementException e) {
             TestLogging.errorLogger(elementName +
                     " is not found with locator - " + by.toString());
             throw e;

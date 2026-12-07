@@ -16,7 +16,7 @@ package com.seleniumtests.browserfactory;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 import org.openqa.selenium.UnsupportedCommandException;
 import org.openqa.selenium.WebDriver;
@@ -56,7 +56,7 @@ public class IPhoneDriverFactory extends AbstractWebDriverFactory implements IWe
 
     protected void setPageLoadTimeout(final long timeout) {
         try {
-            driver.manage().timeouts().pageLoadTimeout(timeout, TimeUnit.SECONDS);
+            driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(timeout));
         } catch (UnsupportedCommandException e) {
         }
     }

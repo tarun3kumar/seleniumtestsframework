@@ -13,6 +13,7 @@
 
 package com.seleniumtests.webelements;
 
+import java.time.Duration;
 import java.util.List;
 
 import org.apache.log4j.Logger;
@@ -27,9 +28,6 @@ import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.interactions.HasInputDevices;
-import org.openqa.selenium.interactions.Locatable;
-import org.openqa.selenium.interactions.Mouse;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.Wait;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -524,8 +522,7 @@ public class HtmlElement {
         TestLogging.log("MouseDown " + this.toString());
         findElement();
 
-        final Mouse mouse = ((HasInputDevices) driver).getMouse();
-        mouse.mouseDown(null);
+        new Actions(driver).clickAndHold().perform();
     }
 
     /**
@@ -535,12 +532,7 @@ public class HtmlElement {
         TestLogging.log("MouseOver " + this.toString());
         findElement();
 
-        // build and perform the mouseOver with Advanced User Interactions API
-        // Actions builder = new Actions(driver);
-        // builder.moveToElement(element).build().perform();
-        final Locatable hoverItem = (Locatable) element;
-        final Mouse mouse = ((HasInputDevices) driver).getMouse();
-        mouse.mouseMove(hoverItem.getCoordinates());
+        new Actions(driver).moveToElement(element).perform();
     }
 
     /**
@@ -562,8 +554,7 @@ public class HtmlElement {
         TestLogging.log("MouseUp " + this.toString());
         findElement();
 
-        final Mouse mouse = ((HasInputDevices) driver).getMouse();
-        mouse.mouseUp(null);
+        new Actions(driver).release().perform();
     }
 
     /**
@@ -617,7 +608,7 @@ public class HtmlElement {
     public void waitForPresent(final int timeout) {
         TestLogging.logWebStep("wait for " + this.toString() + " to present.", false);
 
-        final Wait<WebDriver> wait = new WebDriverWait(driver, timeout);
+        final Wait<WebDriver> wait = new WebDriverWait(driver, Duration.ofSeconds(timeout));
         wait.until(new ExpectedCondition<WebElement>() {
                 public WebElement apply(final WebDriver driver) {
                     return driver.findElement(by);
