@@ -30,4 +30,12 @@
         </classes>
     </test>
 
+    <test name="WebDriver listeners (no browser)">
+        <parameter name="testType" value="NonGUI" />
+        <parameter name="webDriverListener" value="com.seleniumtests.driver.RecordingWebDriverListener" />
+        <classes>
+            <class name="com.seleniumtests.driver.ListenerMigrationTest" />
+        </classes>
+    </test>
+
 </suite>

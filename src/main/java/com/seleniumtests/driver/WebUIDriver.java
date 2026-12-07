@@ -16,11 +16,14 @@ package com.seleniumtests.driver;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 import org.openqa.selenium.Platform;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebDriverException;
+import org.openqa.selenium.WrapsDriver;
 import org.openqa.selenium.remote.RemoteWebDriver;
+import org.openqa.selenium.support.events.WebDriverListener;
 
 import com.seleniumtests.browserfactory.AndroidDriverFactory;
 import com.seleniumtests.browserfactory.ChromeDriverFactory;
@@ -31,6 +34,7 @@ import com.seleniumtests.browserfactory.IWebDriverFactory;
 import com.seleniumtests.browserfactory.RemoteDriverFactory;
 import com.seleniumtests.browserfactory.SafariDriverFactory;
 import com.seleniumtests.browserfactory.SauceLabsDriverFactory;
+import com.seleniumtests.core.CustomEventListener;
 import com.seleniumtests.core.SeleniumTestsContext;
 import com.seleniumtests.core.SeleniumTestsContextManager;
 
@@ -81,11 +85,12 @@ public class WebUIDriver {
      * @return webDriver
      */
     public static WebDriver getNativeWebDriver() {
-        return getWebDriver(false);
+        WebDriver driver = getWebDriver(false);
+        return driver instanceof WrapsDriver ? ((WrapsDriver) driver).getWrappedDriver() : driver;
     }
 
     /**
-     * Get EventFiringWebDriver.
+     * Returns the WebDriver of this thread, decorated if listeners are registered.
      *
      * @return webDriver
      */
@@ -192,8 +197,20 @@ public class WebUIDriver {
     }
 
     protected WebDriver handleListeners(WebDriver driver) {
-        // listeners are not attached yet; see the EventFiringDecorator migration
-        return driver;
+        List<WebDriverListener> listeners = new ArrayList<WebDriverListener>();
+        if (config.isEventFiringWebDriver()) {
+            listeners.add(new CustomEventListener(driver));
+        }
+
+        if (config.getWebDriverListeners() != null) {
+            listeners.addAll(config.getWebDriverListeners());
+        }
+
+        if (listeners.isEmpty()) {
+            return driver;
+        }
+
+        return new ListenerPropagatingDecorator(listeners).decorate(driver);
     }
 
     public WebDriver createWebDriver() throws Exception {
