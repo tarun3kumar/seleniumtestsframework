@@ -46,7 +46,7 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.TreeSet;
 
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.log4j.Logger;
 import org.apache.velocity.Template;
 import org.apache.velocity.VelocityContext;
@@ -364,9 +364,10 @@ public class SeleniumTestsReporter implements IReporter, ITestListener, IInvoked
             final StringBuffer errorCountHtmls) {
         try {
             final VelocityEngine ve = new VelocityEngine();
-            ve.setProperty("resource.loader", "class");
-            ve.setProperty("class.resource.loader.class",
+            ve.setProperty("resource.loaders", "class");
+            ve.setProperty("resource.loader.class.class",
                 "org.apache.velocity.runtime.resource.loader.ClasspathResourceLoader");
+            ve.setProperty("space.gobbling", "bc");
             ve.init();
 
             final List<SeleniumTestsPageListener> pageListenersList = PluginsHelper.getInstance().getPageListeners();
@@ -473,9 +474,10 @@ public class SeleniumTestsReporter implements IReporter, ITestListener, IInvoked
         final StringBuffer res = new StringBuffer();
         try {
             final VelocityEngine ve = new VelocityEngine();
-            ve.setProperty("resource.loader", "class");
-            ve.setProperty("class.resource.loader.class",
+            ve.setProperty("resource.loaders", "class");
+            ve.setProperty("resource.loader.class.class",
                 "org.apache.velocity.runtime.resource.loader.ClasspathResourceLoader");
+            ve.setProperty("space.gobbling", "bc");
             ve.init();
 
             if (envt) {
@@ -744,9 +746,10 @@ public class SeleniumTestsReporter implements IReporter, ITestListener, IInvoked
             final String globalErrorTabs, final String globalErrorHtmls) {
         try {
             final VelocityEngine ve = new VelocityEngine();
-            ve.setProperty("resource.loader", "class");
-            ve.setProperty("class.resource.loader.class",
+            ve.setProperty("resource.loaders", "class");
+            ve.setProperty("resource.loader.class.class",
                 "org.apache.velocity.runtime.resource.loader.ClasspathResourceLoader");
+            ve.setProperty("space.gobbling", "bc");
             ve.init();
 
             final Template t = ve.getTemplate("/templates/report.part.testDetail.html");
@@ -863,9 +866,10 @@ public class SeleniumTestsReporter implements IReporter, ITestListener, IInvoked
 
         try {
             final VelocityEngine ve = new VelocityEngine();
-            ve.setProperty("resource.loader", "class");
-            ve.setProperty("class.resource.loader.class",
+            ve.setProperty("resource.loaders", "class");
+            ve.setProperty("resource.loader.class.class",
                 "org.apache.velocity.runtime.resource.loader.ClasspathResourceLoader");
+            ve.setProperty("space.gobbling", "bc");
             ve.init();
 
             final Template t = ve.getTemplate("/templates/report.part.summary.html");
@@ -1244,9 +1248,10 @@ public class SeleniumTestsReporter implements IReporter, ITestListener, IInvoked
     protected void startHtml(final ITestContext ctx, final PrintWriter out) {
         try {
             final VelocityEngine ve = new VelocityEngine();
-            ve.setProperty("resource.loader", "class");
-            ve.setProperty("class.resource.loader.class",
+            ve.setProperty("resource.loaders", "class");
+            ve.setProperty("resource.loader.class.class",
                 "org.apache.velocity.runtime.resource.loader.ClasspathResourceLoader");
+            ve.setProperty("space.gobbling", "bc");
             ve.init();
 
             final Template t = ve.getTemplate("/templates/report.part.header.html");

@@ -4,7 +4,7 @@ SeleniumTestsFramework (STF) is a test automation library built on [WebDriver](h
 
 ![STF test report](STFTestReport.png)
 
-**Tested versions (7.0.0):** Selenium 4.16.1, TestNG 7.12.0, Appium java-client 9.0.0, Java 25.0.4.1 (bytecode targets Java 11), Maven 3.9.16, Chrome 158.0.8127.108 on macOS (Apple silicon). Only Chrome was tested: `RegistrationTest.registerWithValidUserData` (two data rows) passed with `mvn clean verify` in a visible window, and headless with `mvn clean test -DsuiteXmlFile=...`. Firefox, Safari, Internet Explorer, Appium (including `android-testng.xml`), Selenium Grid and Sauce Labs sessions were **not** tested for this release.
+**Tested versions (7.0.1):** Selenium 4.16.1, TestNG 7.12.0, Appium java-client 9.0.0, Java 25.0.4.1 (bytecode targets Java 11), Maven 3.9.16, Chrome 158.0.8127.108 on macOS (Apple silicon). Only Chrome was tested: `RegistrationTest.registerWithValidUserData` (two data rows) passed with `mvn clean verify` in a visible window, and headless with `mvn clean test -DsuiteXmlFile=...`. Firefox, Safari, Internet Explorer, Appium (including `android-testng.xml`), Selenium Grid and Sauce Labs sessions were **not** tested for this release.
 
 ## Requirements
 
@@ -35,7 +35,7 @@ Then depend on it from your test project:
 <dependency>
     <groupId>com.seleniumtests</groupId>
     <artifactId>seleniumtestsframework</artifactId>
-    <version>7.0.0</version>
+    <version>7.0.1</version>
 </dependency>
 ```
 
@@ -83,7 +83,7 @@ mvn clean test -DsuiteXmlFile=chrome-suite.xml
 
 The report is written to `target/surefire-reports/SeleniumTestReport.html`.
 
-The framework has no headless switch. For the headless 7.0.0 sample run, the suite had an extra `<parameter name="chromeBinaryPath" value="/path/to/headless-chrome.sh"/>`, pointing at this executable script (macOS path):
+The framework has no headless switch. For the headless sample run, the suite had an extra `<parameter name="chromeBinaryPath" value="/path/to/headless-chrome.sh"/>`, pointing at this executable script (macOS path):
 
 ```bash
 #!/bin/sh
@@ -140,6 +140,12 @@ Selenium is held at 4.16.1 because it is the last release with `EventFiringWebDr
 * `commons-httpclient` is replaced by `httpclient`.
 * Guice is 5.1.0, and JAXB is now an explicit dependency.
 * If your tests use Selenium or Appium classes directly, you also need to move to the Selenium 4 and java-client 9 APIs.
+
+### 7.0.1
+
+Dependency security updates: `commons-io` 2.6 → 2.22.0, `org.json:json` 20070829 → 20260814, `junit` 4.11 → 4.13.2, and Apache Velocity `velocity` 1.6.2 → `velocity-engine-core` 2.4.1. The Appium `java-client` Dependabot alert stays open until the 8.0.0 migration.
+
+With the new Velocity, `commons-lang` 2.x and `commons-collections` are no longer pulled in, so declare them yourself if your tests use them. `commons-lang3` is now a direct dependency, and Velocity no longer writes `velocity.log`.
 
 ## Further reading
 
